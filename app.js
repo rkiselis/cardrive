@@ -10,7 +10,10 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 });
 
 const $app = document.getElementById('app');
+// Versija – ta pati kaip programos (app/build.gradle.kts versionName), keičiama kartu
+const WEB_VERSION = '0.9.2';
 const $nav = document.getElementById('nav');
+document.getElementById('ver').textContent = `v${WEB_VERSION}`;
 const $user = document.getElementById('user');
 
 const state = {
