@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAR Drive – administravimas</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icon.png" alt=""><span>CAR Drive</span></div>
+    <nav id="nav" hidden>
+      <a href="#/now">Dabar važiuoja</a>
+      <a href="#/trips">Kelionės</a>
+      <a href="#/fine">Paieška pagal baudą</a>
+      <a href="#/drivers">Vairuotojai</a>
+      <a href="#/cars">Automobiliai</a>
+      <a href="#/export">Eksportas</a>
+      <a href="#/settings">Nustatymai</a>
+    </nav>
+    <div id="user" class="user"></div>
+  </header>
+  <main id="app"><p class="muted">Įkeliama…</p></main>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

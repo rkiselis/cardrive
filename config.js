@@ -1,0 +1,3 @@
+export const SUPABASE_URL = 'https://vgfbzbipqosvsxmevdcl.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnZmJ6YmlwcW9zdnN4bWV2ZGNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTE5MjIsImV4cCI6MjExMTM2NzkyMn0.d27ZeuGAL_Wgq9WsOLukAJ1rtU5HBS5Sgl-gdrqoTEo';
+export const TIME_ZONE = 'Europe/Vilnius';
