@@ -11,9 +11,9 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 
 const $app = document.getElementById('app');
 // Versija – ta pati kaip programos (app/build.gradle.kts versionName), keičiama kartu
-const WEB_VERSION = '0.9.2';
+const WEB_VERSION = '0.9.4';
 const $nav = document.getElementById('nav');
-document.getElementById('ver').textContent = `v${WEB_VERSION}`;
+{ const v = document.getElementById('ver'); if (v) v.textContent = `v${WEB_VERSION}`; }
 const $user = document.getElementById('user');
 
 const state = {
@@ -744,10 +744,11 @@ async function renderCars() {
   $app.innerHTML = `<h1>Automobiliai</h1>
     <p><button id="add">+ Pridėti automobilį</button></p>
     <div class="card scroll"><table>
-      <tr><th></th><th>Numeris</th><th>Modelis</th><th>Spalva</th><th>Dokumentai</th><th>Būsena</th></tr>
+      <tr><th></th><th>Numeris</th><th>Modelis</th><th>Spalva</th><th>Bluetooth</th><th>Dokumentai</th><th>Būsena</th></tr>
       ${cars.map((c) => `<tr class="click" data-id="${c.id}">
         <td><img class="thumb" data-photo="${esc(c.photo_path || '')}" alt=""></td>
         <td><b>${esc(c.plate)}</b></td><td>${esc(c.model)}</td><td>${esc(c.color)}</td>
+        <td class="small" title="Pasirenkama telefone: automobilio redagavimas">${c.bt_name ? esc(c.bt_name) : '—'}</td>
         <td class="small">${(c.documents || []).map((d) => `${esc(d.name)}: ${docStatus(d.validUntil)}`).join('<br>') || '—'}</td>
         <td>${c.archived ? '<span class="chip">Archyvuotas</span>' : '<span class="chip ok">Naudojamas</span>'}</td></tr>`).join('')}
     </table></div>`;
