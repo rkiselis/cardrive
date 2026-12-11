@@ -4,10 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CAR Drive – administravimas</title>
+  <!-- Saugumas: kodas tik iš šios svetainės, duomenys tik į Supabase, žemėlapio plytelės – OpenStreetMap -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=0.9.5">
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Bibliotekos laikomos čia pat (lib/), ne išoriniame CDN: Leaflet 1.9.4, supabase-js 2.45.4 -->
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=0.9.6">
+  <script src="lib/leaflet.js"></script>
+  <script src="lib/supabase.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,6 +30,6 @@
   </header>
   <main id="app"><p class="muted">Įkeliama…</p></main>
   <div id="toast" class="toast" hidden></div>
-  <script type="module" src="app.js?v=0.9.5"></script>
+  <script type="module" src="app.js?v=0.9.6"></script>
 </body>
 </html>

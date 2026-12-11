@@ -1,6 +1,12 @@
 // CAR Drive – web sąsaja administratoriui (Supabase + Leaflet, be kompiliavimo).
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, TIME_ZONE } from './config.js';
+// supabase-js 2.45.4 – lib/supabase.js (įkeltas index.html, ne iš išorinio CDN)
+const { createClient } = window.supabase;
+// Puslapio negalima įdėti į svetimą svetainę (apsauga nuo „clickjacking“)
+if (window.top !== window.self) {
+  document.documentElement.innerHTML = '';
+  throw new Error('CAR Drive negali būti atidarytas rėmelyje.');
+}
 
 // Nuorodos iš el. laiškų (patvirtinimas, slaptažodžio keitimas) ir Google prisijungimo grąžinimas
 const initialHash = window.location.hash;
@@ -11,7 +17,7 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 
 const $app = document.getElementById('app');
 // Versija – ta pati kaip programos (app/build.gradle.kts versionName), keičiama kartu
-const WEB_VERSION = '0.9.5';
+const WEB_VERSION = '0.9.6';
 const $nav = document.getElementById('nav');
 { const v = document.getElementById('ver'); if (v) v.textContent = `v${WEB_VERSION}`; }
 const $user = document.getElementById('user');
