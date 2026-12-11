@@ -11,7 +11,7 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 
 const $app = document.getElementById('app');
 // Versija – ta pati kaip programos (app/build.gradle.kts versionName), keičiama kartu
-const WEB_VERSION = '0.9.4';
+const WEB_VERSION = '0.9.5';
 const $nav = document.getElementById('nav');
 { const v = document.getElementById('ver'); if (v) v.textContent = `v${WEB_VERSION}`; }
 const $user = document.getElementById('user');
@@ -352,6 +352,8 @@ async function route() {
   const fn = routes[name] || renderNow;
   $nav.querySelectorAll('a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${name === 'trip' ? 'trips' : name}`));
   $app.innerHTML = '<p class="muted">Įkeliama…</p>';
+  // Kelionės peržiūra – per visą ekrano plotį (didelis žemėlapis)
+  $app.classList.toggle('wide', name === 'trip');
   try {
     await fn(arg ? decodeURIComponent(arg) : undefined);
   } catch (e) {
@@ -492,10 +494,10 @@ async function renderTrip(id) {
 
   $app.innerHTML = `<p class="no-print"><a href="#/trips">← Kelionės</a></p>
     <h1>${esc(trip.plate)} · ${esc(trip.driver_name)}</h1>
-    <div class="grid2">
-      <div class="card"><div id="tripMap" class="map"></div>${legendHtml()}
+    <div class="tripgrid">
+      <div class="card"><div id="tripMap" class="map big"></div>${legendHtml()}
         <p class="muted small">Paspausk ant maršruto – matysi laiką ir greitį.</p></div>
-      <div>
+      <div class="tripside">
         <div class="card"><table>
           <tr><th>Vairuotojas</th><td>${esc(trip.driver_name)}</td></tr>
           <tr><th>Automobilis</th><td>${esc(trip.plate)} · ${esc(trip.model)}</td></tr>
